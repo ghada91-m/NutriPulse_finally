@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriAI Admin Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-error": "#fff7f6",
+                "on-tertiary": "#fbfdb9",
+                "tertiary-container": "#f9fbb7",
+                "inverse-surface": "#0c0f0f",
+                "surface-container-high": "#e6e9e9",
+                "surface-container-highest": "#dfe3e4",
+                "on-tertiary-fixed": "#4c4e1b",
+                "surface-tint": "#126d3a",
+                "surface": "#f9f9f9",
+                "primary-fixed-dim": "#92e7a7",
+                "error-container": "#fd795a",
+                "background": "#f9f9f9",
+                "on-primary-fixed-variant": "#0a6a37",
+                "outline": "#777b7c",
+                "secondary-dim": "#475744",
+                "surface-container-lowest": "#ffffff",
+                "on-background": "#2f3334",
+                "tertiary-dim": "#535623",
+                "on-secondary-container": "#465643",
+                "on-secondary": "#ecfee4",
+                "outline-variant": "#afb3b3",
+                "primary-fixed": "#a0f5b4",
+                "on-surface-variant": "#5b6061",
+                "primary-container": "#a0f5b4",
+                "tertiary-fixed": "#f9fbb7",
+                "secondary-fixed": "#d5e8cf",
+                "error-dim": "#791903",
+                "inverse-primary": "#a5fbb9",
+                "tertiary-fixed-dim": "#eaecaa",
+                "on-tertiary-container": "#5e602c",
+                "on-surface": "#2f3334",
+                "error": "#a73b21",
+                "on-secondary-fixed": "#344331",
+                "primary": "#126d3a",
+                "on-error-container": "#6e1400",
+                "surface-dim": "#d7dbdb",
+                "surface-container-low": "#f2f4f4",
+                "on-primary": "#e8ffe8",
+                "inverse-on-surface": "#9c9d9d",
+                "on-primary-container": "#005f2f",
+                "tertiary": "#60622d",
+                "secondary-container": "#d5e8cf",
+                "secondary-fixed-dim": "#c7dac1",
+                "secondary": "#536350",
+                "on-secondary-fixed-variant": "#50604c",
+                "primary-dim": "#006030",
+                "on-primary-fixed": "#004a23",
+                "on-tertiary-fixed-variant": "#686b35",
+                "surface-variant": "#dfe3e4",
+                "surface-bright": "#f9f9f9",
+                "surface-container": "#eceeee"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dfe3e4; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen">
+<!-- NavigationDrawer -->
+<aside class="hidden md:flex flex-col h-screen w-64 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 sticky top-0">
+<div class="px-6 py-8">
+<span class="text-lg font-bold text-emerald-900 dark:text-emerald-100 font-headline">Admin Console</span>
+</div>
+<nav class="flex flex-col flex-1 px-4 gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-700 dark:text-emerald-400 font-bold border-r-4 border-emerald-600 bg-emerald-50/50 dark:bg-emerald-900/10 transition-colors duration-150 font-headline" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors duration-150 font-headline" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors duration-150 font-headline" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors duration-150 font-headline" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-6 border-t border-zinc-100 dark:border-zinc-800">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">AD</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Admin User</span>
+<span class="text-xs text-zinc-500">Super Admin</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 min-w-0 pb-20 md:pb-8">
+<!-- TopAppBar (Web Version handled in Sidebar, this is for Header context) -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-xl shadow-[0_24px_24px_rgba(0,0,0,0.04)] md:relative md:shadow-none md:bg-transparent">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<h1 class="text-xl font-black text-emerald-900 dark:text-emerald-50 font-headline tracking-tight">Vitality Dashboard</h1>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-emerald-800 dark:text-emerald-400 hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-zinc-200 overflow-hidden">
+<img alt="User Profile" data-alt="professional portrait of an administrator in a clean modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACPcIo8FWP8DapRwyIS7p1IVmAXqPMWlVmnFR7JSdzDj2QY0ajlWGekDZkEg6qYTra473NA56qX8xqSQlUEpurCWySCiNrLRJr49vYegVcMxLN1nUy4W9YCH1q16q28TeAV5AjqZIDubIoaaF6f10UEEYfJMlzNM5m6HsCLscRxJ73IWZLw1aCnwdLiaZ7RjapxrXqIpmnw6BzwTiFbDTsHPFR5Al3x2DAfIkPRu2f4Y_W17SzBtKDHtgxCZW-9rJC3k1CGCpjkX4"/>
+</div>
+</div>
+</div>
+</header>
+<div class="px-6 pt-24 md:pt-8 space-y-8 max-w-7xl mx-auto">
+<!-- Statistics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-emerald-600 transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-sm tracking-wide">TOTAL USERS</span>
+<span class="p-2 bg-emerald-50 text-emerald-700 rounded-lg material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold text-on-surface tracking-tighter">12,482</h3>
+<span class="text-emerald-600 text-xs font-bold">+12%</span>
+</div>
+<div class="mt-4 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-sm tracking-wide">RECIPES SCANNED</span>
+<span class="p-2 bg-secondary-container text-on-secondary-container rounded-lg material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold text-on-surface tracking-tighter">8,921</h3>
+<span class="text-emerald-600 text-xs font-bold">+5.4%</span>
+</div>
+<div class="mt-4 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/2 rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-tertiary transition-transform hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-sm tracking-wide">ANALYTICS ACTIVITY</span>
+<span class="p-2 bg-tertiary-container text-on-tertiary-container rounded-lg material-symbols-outlined" data-icon="insights">insights</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-extrabold text-on-surface tracking-tighter">94.2%</h3>
+<span class="text-zinc-500 text-xs font-bold">Stable</span>
+</div>
+<div class="mt-4 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-11/12 rounded-full"></div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Manage Users Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h2 class="text-xl font-bold text-on-surface tracking-tight">Manage Users</h2>
+<button class="text-primary text-sm font-bold hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_24px_24px_rgba(0,0,0,0.02)]">
+<div class="divide-y divide-zinc-100">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="User 1" data-alt="close-up portrait of a woman smiling with natural lighting and soft background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2OAyMjkxmWe01FBELuvchbwpo5L7Kj_SE7axj1KUesMjRZbdQlrHXHYavm1L2WoRNUUz9ss5ALIepGWr9HXyEMCZvki_QDBfNz5SmVC6bZPFZN7fsbr618Z7HMZwJwYEPhJk3mY_gIZ-wtNHdJMfMxd56WAE3IXxbYanPoVDL2Je_rFWMhMHpuTEh-BwyKCWSxT5KMRHQitQ-Z9UWjE_ybWq6Lyh3v7YkyxLmx6eFGB752fyshXQnglKAW5cKtfla_O0F88RPzbI"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Elena Rodriguez</p>
+<p class="text-xs text-on-surface-variant">Premium Member • Since 2023</p>
+</div>
+</div>
+<button class="p-2 text-zinc-400 hover:text-primary"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="User 2" data-alt="headshot of a man with short hair and professional look against a clean neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu0113Vt6xnNzJQRZ2u3Geq_q5UPntmgRZwEvT1If959roZGR-C5wpFBuEZvDXCxFYdgCJTgFB7Ea7SnTwzT0wwZaVQhXF-bf7xa9dUvMkrDz3U-FZt2NjlVi8GcD0zeWDl8UV-jUHzmIWMO-3Fnk2f1WzLv9jJQn1rzjDJGESDADTbHb71zmroskfuJwE2GIGGCpGb5Z2HUunwsTzgdGp6Cak-uIHtTZMua4L-BZQRb7ihXC1touOW-f_mx64Nbq3WZMzQAxoNsM"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Marcus Chen</p>
+<p class="text-xs text-on-surface-variant">Free Tier • Since 2024</p>
+</div>
+</div>
+<button class="p-2 text-zinc-400 hover:text-primary"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="User 3" data-alt="portrait of a focused professional woman with glasses in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjk2-JemsQfkujM9UUpv-8yZ51QUg3oUs_hK5QpsQI3afRzxv4hdcLcpX3zFnBcMaWG0_Jknh2XE8Ys2rGCmAgGiccarUkwzftT4gt3g981HoC2fgUWZWM0P4-g-FBA8PUrY-Z4B5UjL2CeMLL7Dqh3zu5LPeXirW38sQgqbhBxDm2f6B_3jKHybB5h8OA4QggIGmVlA4NbLQXCrLy-H1BYXUjDXlK2bK7LK3DCPEFPDYbYikYDp-OBOI68qFJjt2o7iaz-ra5mpg"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Sarah Jenkins</p>
+<p class="text-xs text-on-surface-variant">Premium Member • Since 2022</p>
+</div>
+</div>
+<button class="p-2 text-zinc-400 hover:text-primary"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Manage Recipes Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h2 class="text-xl font-bold text-on-surface tracking-tight">Recent Scans</h2>
+<button class="text-primary text-sm font-bold hover:underline">Manage All</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_24px_24px_rgba(0,0,0,0.02)]">
+<div class="grid grid-cols-1 divide-y divide-zinc-100">
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Recipe 1" data-alt="vibrant healthy salad bowl with fresh greens, avocado, and colorful vegetables on a wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfRtxHLTHzXbJ3fg7zqcso6smup5ayFe6M1Kls96QJtFtkFfFi-ZPlvaF8xRJpk9CNt-xQ3ta_R5pQKjR0hzqlZ8fav6z3rQudkbsv4AxNT_p3bgyNgmL8J-Qa06-Z6Rc0JR8gQzrt28M5xcvavDx8VXpwUXwS94-q8Y9Mq4cRybO3CtFOsfrKDwx7R2bO5tGl-iFw3JdCOK7bQ1TBFBcw_jVpaK9RjCOq9yhMp-zHwbDQqgjNLzviYKQ6Fi0KME4usufDS_42gco"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-bold text-on-surface truncate">Quinoa Buddha Bowl</p>
+<div class="flex gap-2 mt-1">
+<span class="px-2 py-0.5 bg-secondary-container text-[10px] font-bold text-on-secondary-container rounded-md uppercase">Vegan</span>
+<span class="px-2 py-0.5 bg-tertiary-container text-[10px] font-bold text-on-tertiary-container rounded-md uppercase">450 kcal</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Analyzed by AI • 12 mins ago</p>
+</div>
+<button class="p-2 text-zinc-400"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+<img alt="Recipe 2" data-alt="gourmet grilled salmon with asparagus and lemon garnish on a white ceramic plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1YIfXai9EqreDzibhx9hwqKI9LAryCO4N3nae7wX0l8b7EUMSiOsBKU0TTRutaIPlLXTdKrDlHzUYK6sb8O_jXl6_RmMSLvYy26rLSTXcm-tnxZHEZbj6cQ27qUJYc9fRrFIrNoVfbNcOK4XV0kLgdKxgBdGq4g5Sq3nMcQtaE7ibnskxhmpW1rl96UtrFL5KsWe3Qngeo2t14XzmhblVH2chUpeXsQPgsGAYvxXScltfIQj2CldLzmZSMiYj6TGvfGHHh5IdjlQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-bold text-on-surface truncate">Miso Glazed Salmon</p>
+<div class="flex gap-2 mt-1">
+<span class="px-2 py-0.5 bg-secondary-container text-[10px] font-bold text-on-secondary-container rounded-md uppercase">Protein</span>
+<span class="px-2 py-0.5 bg-tertiary-container text-[10px] font-bold text-on-tertiary-container rounded-md uppercase">520 kcal</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Analyzed by AI • 1 hour ago</p>
+</div>
+<button class="p-2 text-zinc-400"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Engagement Trends Chart Placeholder -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_24px_24px_rgba(0,0,0,0.02)]">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-xl font-bold text-on-surface">Weekly Engagement</h2>
+<p class="text-sm text-on-surface-variant">User interactions over the last 7 days</p>
+</div>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-xs font-bold text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span> Scans</span>
+<span class="flex items-center gap-1 text-xs font-bold text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-secondary"></span> Logs</span>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-4 border-b border-zinc-100 pb-2">
+<div class="w-full bg-primary-container/40 rounded-t-lg relative group h-[40%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[80%] rounded-t-lg transition-all group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-400">MON</span>
+</div>
+<div class="w-full bg-primary-container/40 rounded-t-lg relative group h-[65%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[70%] rounded-t-lg transition-all group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-400">TUE</span>
+</div>
+<div class="w-full bg-primary-container/40 rounded-t-lg relative group h-[85%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[90%] rounded-t-lg transition-all group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-400">WED</span>
+</div>
+<div class="w-full bg-primary-container/40 rounded-t-lg relative group h-[55%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[60%] rounded-t-lg transition-all group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-400">THU</span>
+</div>
+<div class="w-full bg-primary-container/40 rounded-t-lg relative group h-[95%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[85%] rounded-t-lg transition-all group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-400">FRI</span>
+</div>
+<div class="w-full bg-primary-container/40 rounded-t-lg relative group h-[30%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[40%] rounded-t-lg transition-all group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-400">SAT</span>
+</div>
+<div class="w-full bg-primary-container/40 rounded-t-lg relative group h-[20%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-[30%] rounded-t-lg transition-all group-hover:opacity-80"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-400">SUN</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] rounded-t-[1.5rem] z-50">
+<a class="flex flex-col items-center justify-center bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-300 rounded-2xl px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">AI Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Trends</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Profile</span>
+</a>
+</nav>
+</body></html>

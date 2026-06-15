@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriPulse — Test Barcodes</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+      gap: 16px;
+      margin: 0;
+    }
+    h1 { color: #2E7D32; margin: 0 0 4px; font-size: 24px; }
+    p  { color: #555; margin: 0 0 24px; font-size: 14px; text-align: center; }
+    .section-title {
+      width: 100%;
+      max-width: 1100px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #2E7D32;
+      border-bottom: 2px solid #2E7D32;
+      padding-bottom: 4px;
+      margin: 16px 0 8px;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-start;
+      max-width: 1100px;
+      width: 100%;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 150px;
+    }
+    .card canvas { border-radius: 6px; }
+    .barcode { font-family: monospace; font-size: 11px; font-weight: 700; color: #1B5E20; }
+    .name    { font-size: 13px; font-weight: 700; color: #111; text-align: center; line-height: 1.3; }
+  </style>
+</head>
+<body>
+  <h1>NutriPulse — 100 Test Barcodes</h1>
+  <p>Scan any QR code with the Barcode Scanner feature in the app.</p>
+  <div id="root"></div>
+
+  <script>
+    const sections = [
+      {
+        title: 'Dairy',
+        products: [
+          { barcode: 'PRD-1001', name: 'Milk' },
+          { barcode: 'PRD-1006', name: 'Greek Yogurt' },
+          { barcode: 'PRD-1007', name: 'Cheddar Cheese' },
+          { barcode: 'PRD-1008', name: 'Butter' },
+          { barcode: 'PRD-1009', name: 'Cream Cheese' },
+          { barcode: 'PRD-1010', name: 'Mozzarella' },
+          { barcode: 'PRD-1011', name: 'Almond Milk' },
+          { barcode: 'PRD-1012', name: 'Soy Milk' },
+          { barcode: 'PRD-1051', name: 'Cottage Cheese' },
+          { barcode: 'PRD-1052', name: 'Sour Cream' },
+          { barcode: 'PRD-1053', name: 'Whipped Cream' },
+          { barcode: 'PRD-1054', name: 'Parmesan Cheese' },
+          { barcode: 'PRD-1055', name: 'Feta Cheese' },
+          { barcode: 'PRD-1056', name: 'Condensed Milk' },
+          { barcode: 'PRD-1057', name: 'Evaporated Milk' },
+        ],
+      },
+      {
+        title: 'Bakery & Grains',
+        products: [
+          { barcode: 'PRD-1002', name: 'Bread' },
+          { barcode: 'PRD-1013', name: 'Whole Wheat Bread' },
+          { barcode: 'PRD-1014', name: 'Oats' },
+          { barcode: 'PRD-1015', name: 'Cornflakes' },
+          { barcode: 'PRD-1016', name: 'Pasta (dry)' },
+          { barcode: 'PRD-1017', name: 'White Rice (dry)' },
+          { barcode: 'PRD-1018', name: 'Crackers' },
+          { barcode: 'PRD-1019', name: 'Pretzels' },
+          { barcode: 'PRD-1058', name: 'Bagel' },
+          { barcode: 'PRD-1059', name: 'Croissant' },
+          { barcode: 'PRD-1060', name: 'Tortilla' },
+          { barcode: 'PRD-1061', name: 'Quinoa (dry)' },
+          { barcode: 'PRD-1062', name: 'Couscous (dry)' },
+          { barcode: 'PRD-1063', name: 'Granola' },
+          { barcode: 'PRD-1064', name: 'Rice Cakes' },
+        ],
+      },
+      {
+        title: 'Beverages',
+        products: [
+          { barcode: 'PRD-1003', name: 'Water Bottle' },
+          { barcode: 'PRD-1004', name: 'Coffee' },
+          { barcode: 'PRD-1020', name: 'Orange Juice' },
+          { barcode: 'PRD-1021', name: 'Apple Juice' },
+          { barcode: 'PRD-1022', name: 'Coca-Cola' },
+          { barcode: 'PRD-1023', name: 'Energy Drink' },
+          { barcode: 'PRD-1024', name: 'Coconut Water' },
+          { barcode: 'PRD-1025', name: 'Green Tea' },
+          { barcode: 'PRD-1065', name: 'Lemonade' },
+          { barcode: 'PRD-1066', name: 'Iced Tea' },
+          { barcode: 'PRD-1067', name: 'Sports Drink' },
+          { barcode: 'PRD-1068', name: 'Tonic Water' },
+          { barcode: 'PRD-1069', name: 'Hot Chocolate' },
+          { barcode: 'PRD-1070', name: 'Fruit Smoothie' },
+        ],
+      },
+      {
+        title: 'Fresh Produce',
+        products: [
+          { barcode: 'PRD-1071', name: 'Banana' },
+          { barcode: 'PRD-1072', name: 'Apple' },
+          { barcode: 'PRD-1073', name: 'Orange' },
+          { barcode: 'PRD-1074', name: 'Strawberries' },
+          { barcode: 'PRD-1075', name: 'Grapes' },
+          { barcode: 'PRD-1076', name: 'Tomato' },
+          { barcode: 'PRD-1077', name: 'Carrot' },
+          { barcode: 'PRD-1078', name: 'Broccoli' },
+          { barcode: 'PRD-1079', name: 'Spinach' },
+          { barcode: 'PRD-1080', name: 'Potato' },
+        ],
+      },
+      {
+        title: 'Meat & Protein',
+        products: [
+          { barcode: 'PRD-1081', name: 'Chicken Breast' },
+          { barcode: 'PRD-1082', name: 'Ground Beef' },
+          { barcode: 'PRD-1083', name: 'Pork Chop' },
+          { barcode: 'PRD-1084', name: 'Bacon' },
+          { barcode: 'PRD-1085', name: 'Sausage' },
+          { barcode: 'PRD-1086', name: 'Ham' },
+          { barcode: 'PRD-1087', name: 'Eggs' },
+          { barcode: 'PRD-1088', name: 'Tofu' },
+        ],
+      },
+      {
+        title: 'Canned & Jarred',
+        products: [
+          { barcode: 'PRD-1005', name: 'Beans Can' },
+          { barcode: 'PRD-1026', name: 'Tuna Can' },
+          { barcode: 'PRD-1027', name: 'Sardines Can' },
+          { barcode: 'PRD-1028', name: 'Salmon Can' },
+          { barcode: 'PRD-1029', name: 'Tomato Sauce' },
+          { barcode: 'PRD-1030', name: 'Chickpeas Can' },
+          { barcode: 'PRD-1031', name: 'Corn Can' },
+          { barcode: 'PRD-1032', name: 'Tomato Soup' },
+          { barcode: 'PRD-1033', name: 'Lentil Soup' },
+        ],
+      },
+      {
+        title: 'Condiments & Spreads',
+        products: [
+          { barcode: 'PRD-1034', name: 'Ketchup' },
+          { barcode: 'PRD-1035', name: 'Mayonnaise' },
+          { barcode: 'PRD-1036', name: 'Mustard' },
+          { barcode: 'PRD-1037', name: 'Soy Sauce' },
+          { barcode: 'PRD-1038', name: 'Olive Oil' },
+          { barcode: 'PRD-1039', name: 'Peanut Butter' },
+          { barcode: 'PRD-1040', name: 'Nutella' },
+          { barcode: 'PRD-1041', name: 'Honey' },
+          { barcode: 'PRD-1042', name: 'Jam' },
+          { barcode: 'PRD-1098', name: 'BBQ Sauce' },
+          { barcode: 'PRD-1099', name: 'Salad Dressing' },
+          { barcode: 'PRD-1100', name: 'Hummus' },
+        ],
+      },
+      {
+        title: 'Snacks & Sweets',
+        products: [
+          { barcode: 'PRD-1043', name: 'Potato Chips' },
+          { barcode: 'PRD-1044', name: 'Popcorn' },
+          { barcode: 'PRD-1045', name: 'Dark Chocolate' },
+          { barcode: 'PRD-1046', name: 'Milk Chocolate Bar' },
+          { barcode: 'PRD-1047', name: 'Granola Bar' },
+          { barcode: 'PRD-1048', name: 'Protein Bar' },
+          { barcode: 'PRD-1089', name: 'Cookies' },
+          { barcode: 'PRD-1090', name: 'Ice Cream' },
+          { barcode: 'PRD-1091', name: 'Gummy Bears' },
+          { barcode: 'PRD-1092', name: 'Trail Mix' },
+          { barcode: 'PRD-1093', name: 'Almonds' },
+          { barcode: 'PRD-1094', name: 'Cashews' },
+        ],
+      },
+      {
+        title: 'Ready Meals',
+        products: [
+          { barcode: 'PRD-1049', name: 'Instant Noodles' },
+          { barcode: 'PRD-1050', name: 'Frozen Pizza' },
+          { barcode: 'PRD-1095', name: 'Mac and Cheese' },
+          { barcode: 'PRD-1096', name: 'Vegetable Soup' },
+          { barcode: 'PRD-1097', name: 'Frozen Fries' },
+        ],
+      },
+    ];
+
+    const root = document.getElementById('root');
+
+    sections.forEach(({ title, products }) => {
+      const heading = document.createElement('div');
+      heading.className = 'section-title';
+      heading.textContent = title;
+      root.appendChild(heading);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+
+      products.forEach(({ barcode, name }) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const canvas = document.createElement('canvas');
+        QRCode.toCanvas(canvas, barcode, { width: 120, margin: 1 }, (err) => {
+          if (err) console.error(err);
+        });
+
+        const barcodeEl = document.createElement('div');
+        barcodeEl.className = 'barcode';
+        barcodeEl.textContent = barcode;
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'name';
+        nameEl.textContent = name;
+
+        card.appendChild(canvas);
+        card.appendChild(barcodeEl);
+        card.appendChild(nameEl);
+        grid.appendChild(card);
+      });
+
+      root.appendChild(grid);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#fff7f6",
+                    "on-tertiary": "#fbfdb9",
+                    "tertiary-container": "#f9fbb7",
+                    "inverse-surface": "#0c0f0f",
+                    "surface-container-high": "#e6e9e9",
+                    "surface-container-highest": "#dfe3e4",
+                    "on-tertiary-fixed": "#4c4e1b",
+                    "surface-tint": "#126d3a",
+                    "surface": "#f9f9f9",
+                    "primary-fixed-dim": "#92e7a7",
+                    "error-container": "#fd795a",
+                    "background": "#f9f9f9",
+                    "on-primary-fixed-variant": "#0a6a37",
+                    "outline": "#777b7c",
+                    "secondary-dim": "#475744",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#2f3334",
+                    "tertiary-dim": "#535623",
+                    "on-secondary-container": "#465643",
+                    "on-secondary": "#ecfee4",
+                    "outline-variant": "#afb3b3",
+                    "primary-fixed": "#a0f5b4",
+                    "on-surface-variant": "#5b6061",
+                    "primary-container": "#a0f5b4",
+                    "tertiary-fixed": "#f9fbb7",
+                    "secondary-fixed": "#d5e8cf",
+                    "error-dim": "#791903",
+                    "inverse-primary": "#a5fbb9",
+                    "tertiary-fixed-dim": "#eaecaa",
+                    "on-tertiary-container": "#5e602c",
+                    "on-surface": "#2f3334",
+                    "error": "#a73b21",
+                    "on-secondary-fixed": "#344331",
+                    "primary": "#126d3a",
+                    "on-error-container": "#6e1400",
+                    "surface-dim": "#d7dbdb",
+                    "surface-container-low": "#f2f4f4",
+                    "on-primary": "#e8ffe8",
+                    "inverse-on-surface": "#9c9d9d",
+                    "on-primary-container": "#005f2f",
+                    "tertiary": "#60622d",
+                    "secondary-container": "#d5e8cf",
+                    "secondary-fixed-dim": "#c7dac1",
+                    "secondary": "#536350",
+                    "on-secondary-fixed-variant": "#50604c",
+                    "primary-dim": "#006030",
+                    "on-primary-fixed": "#004a23",
+                    "on-tertiary-fixed-variant": "#686b35",
+                    "surface-variant": "#dfe3e4",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container": "#eceeee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-toggle:checked + .toggle-dot {
+            transform: translateX(100%);
+            background-color: #ffffff;
+        }
+        .custom-toggle:checked ~ .toggle-bg {
+            background-color: #126d3a;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-xl shadow-[0_24px_24px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Portrait of a healthy woman with a serene expression, soft natural sunlight, editorial photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXF1cLzYAErKiIzD5LS0ESo2Rn7u26eCWHnih67m4EczGLGjWpW15u1LAPO3z_DPKxlOfGExxNVZ3CbF_QxDlr0w5vYsAltqzwfWmYGcENJ-53gOrvnTkGBP_zvowWF1mkOsiTC0xbltR1symzK426oFERZEc6AOROh5N6PbqoRnGB2y0_HieC9tfrsABv7XUbijOJ0FTVqfEiuN33npHFtD6JqmPNT5o7Y9O1Qo_GZKIBUbhZA_iYJk09rDZCOzLYGIh_OKL9xOo"/>
+</div>
+<span class="font-['Plus_Jakarta_Sans'] font-black tracking-tight text-xl text-emerald-900 dark:text-emerald-50">Vitality</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-800 dark:text-emerald-400 hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-32 px-6 max-w-2xl mx-auto">
+<!-- Editorial Header -->
+<header class="mb-10">
+<h1 class="font-headline text-4xl font-extrabold tracking-tight text-on-surface mb-2">Reminders</h1>
+<p class="font-body text-on-surface-variant text-lg">Curate your daily rhythm for optimal vitality.</p>
+</header>
+<!-- Bento Grid Notification Layout -->
+<div class="grid gap-4">
+<!-- Primary Reminder Card (Meal) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">restaurant</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Breakfast Window</h3>
+<p class="font-label text-sm text-on-surface-variant">07:30 AM - 08:30 AM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full toggle-bg transition-colors"></div>
+<div class="absolute left-[2px] top-[2px] bg-white border-none h-5 w-5 rounded-full transition-all toggle-dot"></div>
+</label>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center gap-4">
+<div class="flex-1">
+<span class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Recommended Tip</span>
+<p class="text-sm text-on-surface">Start with high protein to stabilize glucose levels.</p>
+</div>
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Gourmet avocado toast with a perfectly poached egg and microgreens on a white ceramic plate, soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjPPsfyGHT1Mc2J-ju2Jjo-m-rE6GdOlfIrAD6kCmU3__EbOyjcsbESiYOPF6XkQ8lIW960vDpNLS1mYdOLk09OMGclCyeBP_zAdEQMlbckK8nZizJotf7kbNBVB3HwVHNNLfrDUETiYZOgxoOjrqRYBPTv3SvpgaiuehfmEaMAvtZQu1YHqvGkqrAq3ALDXMB4NwH08v0wlH_id8omaF0dVuEci5Pg5p1B8MA9X9lL1aUOChc1KSfp6uly7QWdn2muLrAxWsrvyE"/>
+</div>
+</div>
+</div>
+<!-- Reminder Card (Water) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex justify-between items-center">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">water_drop</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Hydration Pulse</h3>
+<p class="font-label text-sm text-on-surface-variant">Every 2 hours • 250ml</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full toggle-bg transition-colors"></div>
+<div class="absolute left-[2px] top-[2px] bg-white border-none h-5 w-5 rounded-full transition-all toggle-dot"></div>
+</label>
+</div>
+<!-- Reminder Card (Lunch) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex justify-between items-center">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">lunch_dining</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Mindful Lunch</h3>
+<p class="font-label text-sm text-on-surface-variant">12:30 PM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full toggle-bg transition-colors"></div>
+<div class="absolute left-[2px] top-[2px] bg-white border-none h-5 w-5 rounded-full transition-all toggle-dot"></div>
+</label>
+</div>
+<!-- Reminder Card (Supplements) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex justify-between items-center">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-xl bg-primary-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">pill</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Vitamins &amp; Omega-3</h3>
+<p class="font-label text-sm text-on-surface-variant">After breakfast</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full toggle-bg transition-colors"></div>
+<div class="absolute left-[2px] top-[2px] bg-white border-none h-5 w-5 rounded-full transition-all toggle-dot"></div>
+</label>
+</div>
+<!-- Reminder Card (Dinner) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">dinner_dining</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Evening Nourishment</h3>
+<p class="font-label text-sm text-on-surface-variant">07:00 PM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full toggle-bg transition-colors"></div>
+<div class="absolute left-[2px] top-[2px] bg-white border-none h-5 w-5 rounded-full transition-all toggle-dot"></div>
+</label>
+</div>
+<div class="relative w-full h-32 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Grilled salmon with asparagus and quinoa on a dark slate plate, overhead shot, atmospheric moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVpgrbmsbfCFv76MULndgX4DR8sjeNX8Em46azyF2b0T1JlXIz4yiuGE0H1K7SfcHYLBemulvkaND6BvSNPC_W4vb6hsAEFyKPdXMIVbKbOS-EI6Jo-Ef7sfHiJsITw4PnTw9gnCdeByN2c1R0dUF3fvvesEhxyej0zXw5_iFE06kudn21yX3FUSOsF5GQcrdDcuAWaaInTWNz3dfUHfP-yZwudAxPTXnG7ktOdcxrP9GNZosX86oZAPcAJ6NX2vvM9VWGsHrD3lM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+<p class="text-white text-xs font-semibold">AI Recommended: High Magnesium Meal</p>
+</div>
+</div>
+</div>
+</div>
+<!-- System Settings Section -->
+<section class="mt-12 space-y-4">
+<h2 class="font-headline text-xl font-bold text-on-surface">Global Preferences</h2>
+<div class="bg-surface-container-low rounded-2xl overflow-hidden">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">notifications_active</span>
+<span class="font-body font-medium">Smart Suggestions</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer border-t border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">do_not_disturb_on</span>
+<span class="font-body font-medium">Quiet Hours</span>
+</div>
+<span class="font-label text-sm text-on-surface-variant">10 PM - 7 AM</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-2xl rounded-t-[1.5rem] z-50 shadow-[0_-4px_24px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Manrope'] text-[10px] font-semibold mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-['Manrope'] text-[10px] font-semibold mt-1">Log</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 transition-colors">
+<span class="material-symbols-outlined">photo_camera</span>
+<span class="font-['Manrope'] text-[10px] font-semibold mt-1">AI Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 transition-colors">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-['Manrope'] text-[10px] font-semibold mt-1">Trends</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-300 rounded-2xl px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Manrope'] text-[10px] font-semibold mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

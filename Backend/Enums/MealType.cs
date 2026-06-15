@@ -1,0 +1,9 @@
+namespace NutriPulse.Enums;
+
+public enum MealType
+{
+    Breakfast,
+    Lunch,
+    Dinner,
+    Snack
+}

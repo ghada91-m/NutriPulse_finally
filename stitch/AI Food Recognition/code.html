@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriAI - Vitality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-error": "#fff7f6",
+                  "on-tertiary": "#fbfdb9",
+                  "tertiary-container": "#f9fbb7",
+                  "inverse-surface": "#0c0f0f",
+                  "surface-container-high": "#e6e9e9",
+                  "surface-container-highest": "#dfe3e4",
+                  "on-tertiary-fixed": "#4c4e1b",
+                  "surface-tint": "#126d3a",
+                  "surface": "#f9f9f9",
+                  "primary-fixed-dim": "#92e7a7",
+                  "error-container": "#fd795a",
+                  "background": "#f9f9f9",
+                  "on-primary-fixed-variant": "#0a6a37",
+                  "outline": "#777b7c",
+                  "secondary-dim": "#475744",
+                  "surface-container-lowest": "#ffffff",
+                  "on-background": "#2f3334",
+                  "tertiary-dim": "#535623",
+                  "on-secondary-container": "#465643",
+                  "on-secondary": "#ecfee4",
+                  "outline-variant": "#afb3b3",
+                  "primary-fixed": "#a0f5b4",
+                  "on-surface-variant": "#5b6061",
+                  "primary-container": "#a0f5b4",
+                  "tertiary-fixed": "#f9fbb7",
+                  "secondary-fixed": "#d5e8cf",
+                  "error-dim": "#791903",
+                  "inverse-primary": "#a5fbb9",
+                  "tertiary-fixed-dim": "#eaecaa",
+                  "on-tertiary-container": "#5e602c",
+                  "on-surface": "#2f3334",
+                  "error": "#a73b21",
+                  "on-secondary-fixed": "#344331",
+                  "primary": "#126d3a",
+                  "on-error-container": "#6e1400",
+                  "surface-dim": "#d7dbdb",
+                  "surface-container-low": "#f2f4f4",
+                  "on-primary": "#e8ffe8",
+                  "inverse-on-surface": "#9c9d9d",
+                  "on-primary-container": "#005f2f",
+                  "tertiary": "#60622d",
+                  "secondary-container": "#d5e8cf",
+                  "secondary-fixed-dim": "#c7dac1",
+                  "secondary": "#536350",
+                  "on-secondary-fixed-variant": "#50604c",
+                  "primary-dim": "#006030",
+                  "on-primary-fixed": "#004a23",
+                  "on-tertiary-fixed-variant": "#686b35",
+                  "surface-variant": "#dfe3e4",
+                  "surface-bright": "#f9f9f9",
+                  "surface-container": "#eceeee"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Plus Jakarta Sans"],
+                  "body": ["Manrope"],
+                  "label": ["Manrope"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .scanner-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #126d3a, transparent);
+      animation: scan 3s ease-in-out infinite;
+      position: absolute;
+      width: 100%;
+      z-index: 20;
+    }
+    @keyframes scan {
+      0% { top: 20%; opacity: 0; }
+      50% { opacity: 1; }
+      100% { top: 80%; opacity: 0; }
+    }
+    .viewfinder-corner {
+      width: 40px;
+      height: 40px;
+      border-color: #a0f5b4;
+      position: absolute;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed-dim">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-xl shadow-[0_24px_24px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a young professional woman smiling, soft natural lighting, editorial style photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU8YYzNsuHiMOjafQncW56luyy1z3lavjGZZH82y7VVqXIaBQR3U-kKzRKxK-aV1S8TerRmJltkSm8nr5uX8wjKWRocKa0oSHD_-xK9-nAePOH4PaCAQQGrRo4noBWmPNcmoxVdwmzC9LsSd5bnIAMdUt7MBVGOnHe61LailMZuohJcDlPHq-8NaSf3Jsr-f0g4hxHwU3p0txESdBcj_dnW0r-_XED5KPVlrv5Rc3o-ga_OIkbYeTuNgW_rnBSmqChnzAfsmnCCYs"/>
+</div>
+<span class="text-xl font-black text-emerald-900 dark:text-emerald-50 font-['Plus_Jakarta_Sans'] tracking-tight">Vitality</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-emerald-800 dark:text-emerald-400 hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="min-h-screen pt-20 pb-32">
+<!-- Camera Viewfinder Section -->
+<section class="px-4 h-[618px] relative">
+<div class="w-full h-full rounded-[2.5rem] overflow-hidden relative shadow-2xl bg-zinc-900">
+<!-- Live Camera Feed (Placeholder Image) -->
+<img alt="Camera Feed" class="w-full h-full object-cover opacity-80" data-alt="A top-down view of a fresh healthy salad bowl with greens, tomatoes, and grains on a rustic wooden table, high-end food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDLhUMdm8MhNwlzVypTEUBz_m81JDjJdmkAHSSjyMmGgOPrRyi9PVVSxAbAA9hNu9FOKaJQuWDS9rcz0oYT6I_qNbelDHCDK0nmpDpr_HnKcCYU0FkWyIk3NYOimvoz0XdO_-ayJeaGrhsptEwAqri7flpfXccbspJ7ckPn7BoOaiShWtsgyNBl8dZwgTv-vf-rTWwqm98LKG71GfLHLvIwinoAWubsgxch7dHAjKmkFFltOcV-ILRR2uQGgipA_gD-IAoEQxs6nE"/>
+<!-- AI Scanning Overlays -->
+<div class="absolute inset-0 flex items-center justify-center">
+<!-- Viewfinder UI -->
+<div class="w-72 h-72 relative border-white/10 border-2 rounded-3xl">
+<div class="viewfinder-corner top-0 left-0 border-t-4 border-l-4 rounded-tl-2xl"></div>
+<div class="viewfinder-corner top-0 right-0 border-t-4 border-r-4 rounded-tr-2xl"></div>
+<div class="viewfinder-corner bottom-0 left-0 border-b-4 border-l-4 rounded-bl-2xl"></div>
+<div class="viewfinder-corner bottom-0 right-0 border-b-4 border-r-4 rounded-br-2xl"></div>
+<div class="scanner-line"></div>
+</div>
+<!-- Detected Entity Card (Floating) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 translate-y-12">
+<div class="bg-white/90 backdrop-blur-xl px-6 py-4 rounded-2xl shadow-xl flex items-center gap-4 min-w-[240px] border border-white/20">
+<div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="nutrition">nutrition</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-on-surface">Harvest Bowl</h3>
+<p class="font-label text-sm text-on-surface-variant">340 kcal • 92% Match</p>
+</div>
+<div class="ml-auto">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Camera Controls -->
+<div class="absolute bottom-8 left-0 w-full flex justify-around items-center px-8">
+<button class="w-12 h-12 rounded-full bg-black/30 backdrop-blur-md text-white flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="flash_on">flash_on</span>
+</button>
+<button class="w-20 h-20 rounded-full border-4 border-white/50 p-1">
+<div class="w-full h-full rounded-full bg-white active:scale-90 transition-transform"></div>
+</button>
+<button class="w-12 h-12 rounded-full bg-black/30 backdrop-blur-md text-white flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Detailed Recognition Results (Asymmetric Layout) -->
+<section class="px-6 mt-8 space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-primary font-bold text-sm tracking-widest uppercase mb-1 block">Analysis Result</span>
+<h2 class="text-3xl font-headline font-extrabold tracking-tight text-on-surface">Nutritional Breakdown</h2>
+</div>
+<button class="text-primary font-bold text-sm bg-primary-container/30 px-4 py-2 rounded-full">Recalibrate</button>
+</div>
+<div class="grid grid-cols-12 gap-4">
+<!-- Bento Macro Grid -->
+<div class="col-span-8 bg-surface-container-lowest p-6 rounded-[2rem] border border-outline-variant/10 shadow-sm">
+<div class="grid grid-cols-3 gap-4">
+<div class="text-center">
+<span class="block text-xl font-bold font-headline text-on-surface">24g</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-tertiary">Protein</span>
+<div class="h-1 w-full bg-tertiary-container rounded-full mt-2">
+<div class="h-full bg-tertiary w-3/4 rounded-full"></div>
+</div>
+</div>
+<div class="text-center">
+<span class="block text-xl font-bold font-headline text-on-surface">42g</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-secondary">Carbs</span>
+<div class="h-1 w-full bg-secondary-container rounded-full mt-2">
+<div class="h-full bg-secondary w-1/2 rounded-full"></div>
+</div>
+</div>
+<div class="text-center">
+<span class="block text-xl font-bold font-headline text-on-surface">12g</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-error">Fats</span>
+<div class="h-1 w-full bg-error-container/20 rounded-full mt-2">
+<div class="h-full bg-error w-1/4 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-4 bg-primary text-on-primary p-6 rounded-[2rem] flex flex-col items-center justify-center">
+<span class="text-[10px] uppercase tracking-widest font-bold opacity-80">Score</span>
+<span class="text-4xl font-black font-headline">A+</span>
+</div>
+</div>
+<!-- Detection List -->
+<div class="space-y-4">
+<div class="flex items-center p-4 bg-surface-container-low rounded-2xl gap-4">
+<img alt="Spinach" class="w-16 h-16 rounded-xl object-cover" data-alt="Close up of fresh green baby spinach leaves with water droplets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6wEoKZ0cuB3G1ANCOH5ZeBtQX2iGNTRDcH8vGhe_FNUOJcFXi-h3962D1n8EDPkcoeD8x2l8CpkRbY2eeAY0o9JjHLl_z6gPizA5Z0Vi_IKJIh8ZLRWC6PNk7F20F6Z59q3p4Xm28CDaCQ9TDuHr--Iuptl0t8-aDJjyz-4dwGfP3ELe_vZYrMy4SqTGXj0MPS3Ea_1g-tdae3-DP0kfdll_J1u9ecNe8cBCEmCFx6BYUwXcWVKhqs0BKdxoWHaOyBmRyNzZXq4c"/>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface">Baby Spinach</h4>
+<p class="text-sm text-on-surface-variant">150g • 35 kcal</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="edit">edit</span>
+</div>
+<div class="flex items-center p-4 bg-surface-container-low rounded-2xl gap-4">
+<img alt="Quinoa" class="w-16 h-16 rounded-xl object-cover" data-alt="Bowl of cooked brown quinoa, close up detailed texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4icWhYIFKMw0mcw87ctqCKVmsMtIf_qmBwy1WcvObq7C4VS1KKsa-Qv_QCwYd2fKYOVHVvNJ8URZDb00slNGRXsygbnPwMUiMGkUQYiPdxYr8_lPokCaJye5tMhNWxkd5pV--s_blqTeA7tKPL7C-9R4ICdp0OZO4ux5qMLM_V5ESGsm1ZSbTzkh6XwPAQf7bBbw7hQgS78GNom_l4h2dXJkM32S_LYNRT-OQI_SBxiAiZ--4epThu8IahXdUzdZ3R4I0B2pnUAc"/>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface">Cooked Quinoa</h4>
+<p class="text-sm text-on-surface-variant">1/2 Cup • 110 kcal</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="edit">edit</span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-4">
+<button class="w-full py-5 bg-gradient-to-br from-primary to-primary-dim text-on-primary font-headline font-bold rounded-full shadow-[0_24px_24px_rgba(18,109,58,0.15)] flex items-center justify-center gap-2 active:scale-95 transition-all">
+          Confirm &amp; Add
+          <span class="material-symbols-outlined" data-icon="add_task">add_task</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] rounded-t-[1.5rem] z-50">
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="add_circle">add_circle</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Log</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-300 rounded-2xl px-4 py-1 scale-90 duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="photo_camera" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">AI Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="insights">insights</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Trends</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Profile</span>
+</div>
+</nav>
+</body></html>
